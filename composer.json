@@ -38,7 +38,7 @@
         "symfony/test-pack": "^1.0",
         "symfony/yaml": "^7.4||^8.1",
         "rector/rector": "^2.0",
-        "mcp/sdk": "^0.8",
+        "mcp/sdk": "^0.9",
         "symfony/security-bundle": "^7.4||^8.1"
     },
     "suggest": {
