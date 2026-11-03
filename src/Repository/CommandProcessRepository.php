@@ -28,7 +28,7 @@ final class CommandProcessRepository extends ServiceEntityRepository
     public function findRecent(?RunStatus $status = null, int $limit = 50): array
     {
         $qb = $this->createQueryBuilder('p')
-            ->orderBy('p.createdAt', 'DESC')
+            ->orderBy('p.createdAt', \SortDirection::Descending)
             ->setMaxResults($limit);
 
         if (null !== $status) {
@@ -47,7 +47,7 @@ final class CommandProcessRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('p')
             ->where('p.mode = :mode')->setParameter('mode', \Survos\CommandBundle\Enum\RunMode::Agent)
-            ->orderBy('p.createdAt', 'DESC')
+            ->orderBy('p.createdAt', \SortDirection::Descending)
             ->setMaxResults($limit);
         if (null !== $command) {
             $qb->andWhere('p.command = :command')->setParameter('command', $command);
