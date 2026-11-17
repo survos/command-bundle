@@ -54,7 +54,7 @@ class SurvosCommandBundle extends AbstractSurvosBundle
             ->setPublic(false);
 
         $builder->setParameter('survos_command.agent_tools', $config['agent_tools']);
-        if (interface_exists(\Mcp\Capability\Registry\Loader\LoaderInterface::class)) {
+        if ($config['agent']['enabled'] && interface_exists(\Mcp\Capability\Registry\Loader\LoaderInterface::class)) {
             $builder->autowire(CommandToolLoader::class)
                 ->setArgument('$security', new Reference('security.helper', ContainerInterface::NULL_ON_INVALID_REFERENCE))
                 // Audit trail of agent calls, when process tracking is on (the default).
@@ -193,6 +193,7 @@ class SurvosCommandBundle extends AbstractSurvosBundle
                 ->info('Bearer-token sign-in for /mcp (see Survos\\CommandBundle\\Security\\AgentTokenHandler).')
                 ->addDefaultsIfNotSet()
                 ->children()
+                    ->booleanNode('enabled')->defaultTrue()->info('Register command tools with MCP. Disable for external corpus-only servers; console commands remain available.')->end()
                     ->scalarNode('token')->defaultNull()->info('e.g. %env(default::AGENT_TOKEN)%; unset = no token accepted')->end()
                     ->scalarNode('user')->defaultNull()->info('user identifier the token signs in as, e.g. an admin email')->end()
                 ->end()
