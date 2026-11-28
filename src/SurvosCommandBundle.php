@@ -36,7 +36,7 @@ class SurvosCommandBundle extends AbstractSurvosBundle
 
         // Opted-in commands (#[AsAgentTool] + survos_command.agent_tools) become MCP tools —
         // only when an MCP server (symfony/mcp-bundle → mcp/sdk) is installed.
-        if (interface_exists(\Mcp\Capability\Registry\Loader\LoaderInterface::class)) {
+        if (interface_exists(\Mcp\Server\Capability\Registry\Loader\LoaderInterface::class)) {
             AgentToolPass::register($container);
         }
     }
@@ -54,7 +54,7 @@ class SurvosCommandBundle extends AbstractSurvosBundle
             ->setPublic(false);
 
         $builder->setParameter('survos_command.agent_tools', $config['agent_tools']);
-        if ($config['agent']['enabled'] && interface_exists(\Mcp\Capability\Registry\Loader\LoaderInterface::class)) {
+        if ($config['agent']['enabled'] && interface_exists(\Mcp\Server\Capability\Registry\Loader\LoaderInterface::class)) {
             $builder->autowire(CommandToolLoader::class)
                 ->setArgument('$security', new Reference('security.helper', ContainerInterface::NULL_ON_INVALID_REFERENCE))
                 // Audit trail of agent calls, when process tracking is on (the default).

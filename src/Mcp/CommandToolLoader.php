@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Survos\CommandBundle\Mcp;
 
-use Mcp\Capability\Registry\Loader\LoaderInterface;
-use Mcp\Capability\RegistryInterface;
-use Mcp\Exception\ToolCallException;
 use Mcp\Schema\Request\CallToolRequest;
 use Mcp\Schema\Tool;
 use Mcp\Schema\ToolAnnotations;
+use Mcp\Server\Capability\Registry\Loader\LoaderInterface;
+use Mcp\Server\Capability\RegistryInterface;
+use Mcp\Server\Exception\ToolCallException;
 use Mcp\Server\RequestContext;
 use Survos\CommandBundle\Entity\CommandProcess;
 use Survos\CommandBundle\Enum\RunMode;
