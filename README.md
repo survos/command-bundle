@@ -327,3 +327,7 @@ Add attribute to AppCastorTest.php
 castor list
 ```
 
+
+### Optional MCP SDK integration
+
+The console and web command runner do not require the MCP SDK. Command-tool registration requires SDK 0.10 or newer and is feature-detected via its registry loader interface. Applications using SDK 0.9 (including Symfony MCP Bundle 1.0 beta) can install this bundle; its command-tool loader stays disabled. Upgrade the SDK and Symfony integration together when opting into command tools.

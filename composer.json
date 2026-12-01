@@ -51,8 +51,5 @@
             "Survos\\CommandBundle\\": "src/",
             "Survos\\CommandBundle\\Tests\\": "tests/"
         }
-    },
-    "conflict": {
-        "mcp/sdk": "<0.10"
     }
 }
